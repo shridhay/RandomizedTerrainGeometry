@@ -1,6 +1,6 @@
 # Terrain 
 
-> Building worlds
+> Please Ignore README.md
 
 # Resources to help
 
