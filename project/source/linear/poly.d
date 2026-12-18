@@ -1,59 +1,58 @@
-module poly;
-import std.stdio, std.math, std.conv, std.typecons, std.traits, std.random, std.complex;
-import vec, utility, mat;
+module polynomial;
+import std.stdio, std.math, std.conv, std.typecons, std.traits, std.random;
+import std.complex : Complex, sqrt, pow;
 
-class Poly(T=float, size_t N=0){
+struct Polynomial(T=double, size_t N=0){
+
     T[N+1] coeffs = 0;
-    T[N] zeros = 0;
-    uint degrees = N + 1;
-    uint num_zeros = N;
-    this(T[N+1] arr){
+    Complex!(T)[N] zeros = Complex!(T)(0.0, 0.0);
+    ulong degrees = N;
+    ulong num_zeros = N;
+
+    this(T[] arr){
         assert(arr.length == N + 1);
         assert(coeffs.length == arr.length);
-        for (uint i = 0; i < N + 1; i++) coeffs[i] == arr[i];
+        for (size_t i = 0; i < N + 1; i++) coeffs[i] = arr[i];
+        for (size_t i = 0; i < N; i++) zeros[i] = Complex!(double)(0.0, 0.0);
     }
+
     this(T[N+1] arr, T[N] vals){
         assert(arr.length == N + 1);
         assert(coeffs.length == arr.length);
-        for (uint i = 0; i < N + 1; i++) coeffs[i] == arr[i];
-        for (uint i = 0; i < N; i++) zeros[i] = vals[i];
+        for (size_t i = 0; i < N + 1; i++) coeffs[i] = arr[i];
+        for (size_t i = 0; i < N; i++) zeros[i] = Complex!(double)(vals[i], 0.0);
     }
-    float eval(float x=0.0){
-        float sum = 0;
-        for(uint i = 0; i < N + 1; i++) sum = sum + (coeffs[i] * pow(x, N - i));
-        return sum;
+
+    double eval(T x=0.0){
+        return poly(x, coeffs);
     }
-    void set(T[N+1] arr){ 
+
+    void set_coeffs(T[N] arr){ 
         assert(coeffs.length == arr.length);
         assert(arr.length == N + 1);
-        for (uint i = 0; i < coeffs.length; i++) coeffs[i] == arr[i];
+        for (size_t i = 0; i < coeffs.length; i++) coeffs[i] = arr[i];
     }
-    void derivate(){
-        
+
+    void set_zeros(Complex!(T)[N] arr){
+        assert(zeros.length == arr.length);
+        assert(arr.length == N);
+        for (size_t i = 0; i < zeros.length; i++) zeros[i] == arr[i];
     }
-    void antiderivate(){
-        
-    }
-    string to_string(){        
-        
-    }
-    void calculate_zeros(){
 
-        if(N == 0){
-            
-        } else if (N == 1){
-            
-        } else if (N == 2){
-            
-        } else if (N == 3){
+    T[N+1] get_coeffs(){return coeffs;}
 
-        } else if (N == 4){
+    Complex!(T)[N] get_zeros(){return zeros;}
 
-        } else {
+    ulong get_degrees(){return degrees;}
 
+    string toString(){
+        string s = "";
+        foreach(i, elem ; coeffs){ 
+            s ~= to!string(elem) ~ " x^" ~ to!string(i);
+            if(i < N){
+                s ~= " + ";
+            }
         }
-
-        return;
+        return s;
     }
-
 } 
