@@ -7,3 +7,5 @@ public import dtmc;
 public import polynomial; 
 public import vertex;
 public import fastnoise;
+public import poisson;
+public import exponential;
