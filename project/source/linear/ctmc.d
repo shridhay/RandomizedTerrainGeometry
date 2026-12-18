@@ -19,7 +19,7 @@ class CTMC(T=GLfloat, size_t N=0, size_t length=0, size_t width=0){
                 if (i == j){
                     mat[i][j] = 0;
                 } else {
-                    mat[i][j] = exp(1.0) / exp(to!double(N - 1));
+                    mat[i][j] = exp(1.0) / exp(to!double(N-1));
                 }
             }
         }
