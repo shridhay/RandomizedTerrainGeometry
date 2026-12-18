@@ -8,7 +8,7 @@ class CTMC(T=GLfloat, size_t N=0, size_t length=0, size_t width=0){
     ulong[length][width] grid = 0;
     ulong curr_state = 1;
     ulong prev_state; 
-    MinstdRand0 rng;0
+    MinstdRand0 rng;
     ulong[string] state_map;
     this(){    
         // Since no prior is provided, it is assumed to be perfectly uniform i.e. exp(1.0) amongst non-diagonal entries. And diagonal entries are equal to 0.
