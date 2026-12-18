@@ -86,18 +86,5 @@ class CTMC(T=GLfloat, size_t N=0, size_t length=0, size_t width=0){
         assert(width >= 0);
         assert(prev_state < N + 1);
         assert(curr_state < N + 1);
-        for (ulong i = 0; i < N; i++){
-            float s = 0;
-            float id = 0;
-            for (ulong j = 0; j < N; j++){
-                if (i == j){
-                    continue;
-                } else {
-                    assert(mat[i][j] >= 0);
-                    s = s + to!float(mat[i][j]);
-                }   
-            }
-            s = s + id;
-        }
     }
 }
