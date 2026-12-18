@@ -17,9 +17,9 @@ class CTMC(T=GLfloat, size_t N=0, size_t length=0, size_t width=0){
         for(ulong i = 0; i < N; i++){
             for(ulong j = 0; j < N; j++){
                 if (i == j){
-                    mat[i][j] = exp(-1);
+                    mat[i][j] = exp(-(N-1));
                 } else {
-                    mat[i][j] = exp(cast(T)(1 / (N - 1)));
+                    mat[i][j] = exp(1);
                 }
             }
         }
