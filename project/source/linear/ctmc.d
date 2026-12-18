@@ -11,15 +11,19 @@ class CTMC(T=GLfloat, size_t N=0, size_t length=0, size_t width=0){
     MinstdRand0 rng;
     ulong[string] state_map;
     this(){    
-        // Since no prior is provided, it is assumed to be perfectly uniform i.e. 1 / N.
+    // Since no prior is provided, it is assumed to be perfectly uniform i.e. 1 / N.
         rng = MinstdRand0(unpredictableSeed);
-        for(uint i = 0; i < N; i++){
-            for(uint j = 0; j < N; j++){
-                mat[i][j] = to!float(1.0f / N);
+        for(ulong i = 0; i < N; i++){
+            for(ulong j = 0; j < N; j++){
+                if (i == j){
+                    mat[i][j] = exp(-1);
+                } else {
+                    mat[i][j] = exp(cast(T)(1 / (N - 1)));
+                }
             }
         }
-        for (uint i = 0; i < length; i++){
-            for (uint j = 0; j < width; j++){
+        for (ulong i = 0; i < length; i++){
+            for (ulong j = 0; j < width; j++){
                 grid[i][j] = get_next_state();
             }
         }
@@ -27,13 +31,13 @@ class CTMC(T=GLfloat, size_t N=0, size_t length=0, size_t width=0){
     this(T[N*N] arr){
         // The prior is provided as a one-dimensional array.
         rng = MinstdRand0(unpredictableSeed);
-        for(uint i = 0; i < N; i++){
-            for(uint j = 0; j < N; j++){
-                mat[i][j] = arr[i * N + j];
+        for(ulong i = 0; i < N; i++){
+            for(ulong j = 0; j < N; j++){
+                mat[i][j] = exp(arr[i * N + j]);
             }
         }
-        for (uint i = 0; i < length; i++){
-            for (uint j = 0; j < width; j++){
+        for (ulong i = 0; i < length; i++){
+            for (ulong j = 0; j < width; j++){
                 grid[i][j] = get_next_state();
             }
         }
@@ -41,18 +45,18 @@ class CTMC(T=GLfloat, size_t N=0, size_t length=0, size_t width=0){
     this(T[N][N] arr){
         // The prior is provided as a two-dimensional array.
         rng = MinstdRand0(unpredictableSeed);
-        for(uint i = 0; i < N; i++){
-            for(uint j = 0; j < N; j++){
-                mat[i][j] = arr[i][j];
+        for(ulong i = 0; i < N; i++){
+            for(ulong j = 0; j < N; j++){
+                mat[i][j] = exp(arr[i][j]);
             }
         }
-        for (uint i = 0; i < length; i++){
-            for (uint j = 0; j < width; j++){
+        for (ulong i = 0; i < length; i++){
+            for (ulong j = 0; j < width; j++){
                 grid[i][j] = get_next_state();
             }
         }
     }
-    T get(uint i, uint j){
+    T get(ulong i, ulong j){
         if (i < 0  || j < 0 || i > length || j > width) return 0;
         else return grid[i][j];
     }
@@ -73,14 +77,23 @@ class CTMC(T=GLfloat, size_t N=0, size_t length=0, size_t width=0){
         assert(width >= 0);
         assert(prev_state < N + 1);
         assert(curr_state < N + 1);
-        for (uint i = 0; i < N; i++){
+        for (ulong i = 0; i < N; i++){
             float s = 0;
-            for (uint j = 0; j < N; j++){
-                assert(mat[i][j] >= 0);
-                assert(mat[i][j] <= 1);
-                s = s + to!float(mat[i][j]);
+            float id = 0;
+            for (ulong j = 0; j < N; j++){
+                if (i == j){
+                    assert(mat[i][j] <= 0);
+                    id = mat[i][j];
+                    continue;
+                } else {
+                    assert(mat[i][j] >= 0);
+                    s = s + to!float(mat[i][j]);
+                }   
             }
-            assert(isClose(s, 1.0));
+            assert(isClose(id, -s));
+            assert(isClose(-s, id));
+            s = s + id;
+            assert(isClose(s, 0.0));
         }
     }
 }
