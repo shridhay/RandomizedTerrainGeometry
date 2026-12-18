@@ -17,7 +17,7 @@ class CTMC(T=GLfloat, size_t N=0, size_t length=0, size_t width=0){
         for(ulong i = 0; i < N; i++){
             for(ulong j = 0; j < N; j++){
                 if (i == j){
-                    mat[i][j] = exp(-2.0);
+                    mat[i][j] = 0;
                 } else {
                     mat[i][j] = exp(cast(T)1/(N-1)) / exp(1.0);
                 }
@@ -34,7 +34,7 @@ class CTMC(T=GLfloat, size_t N=0, size_t length=0, size_t width=0){
         rng = MinstdRand0(unpredictableSeed);
         for(ulong i = 0; i < N; i++){
             for(ulong j = 0; j < N; j++){
-                mat[i][j] = exp(arr[i * N + j]) / exp(1.0);
+                mat[i][j] = exp(arr[i * N + j]) / exp(-arr[i * N + i]);
             }
         }
         for (ulong i = 0; i < length; i++){
@@ -48,7 +48,7 @@ class CTMC(T=GLfloat, size_t N=0, size_t length=0, size_t width=0){
         rng = MinstdRand0(unpredictableSeed);
         for(ulong i = 0; i < N; i++){
             for(ulong j = 0; j < N; j++){
-                mat[i][j] = exp(arr[i][j]) / exp(1.0);
+                mat[i][j] = exp(arr[i][j]) / exp(arr[i][i]);
             }
         }
         for (ulong i = 0; i < length; i++){
