@@ -8,10 +8,10 @@ class CTMC(T=GLfloat, size_t N=0, size_t length=0, size_t width=0){
     ulong[length][width] grid = 0;
     ulong curr_state = 1;
     ulong prev_state; 
-    MinstdRand0 rng;
+    MinstdRand0 rng;0
     ulong[string] state_map;
     this(){    
-        // Since no prior is provided, it is assumed to be perfectly uniform i.e. 1 / (N - 1) amongst not-diagonal entries. And diagonal entries are equal to e^(-1).
+        // Since no prior is provided, it is assumed to be perfectly uniform i.e. exp(1.0) amongst not-diagonal entries. And diagonal entries are equal to 0.
         assert(N > 0);
         rng = MinstdRand0(unpredictableSeed);
         for(ulong i = 0; i < N; i++){
