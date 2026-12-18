@@ -10,7 +10,6 @@ import std.conv;
 import std.random;
 import dtmc;
 import ctmc;
-import poly;
 
 /// Geometry stores all of the vertices and/or indices for a 3D object.
 /// Geometry also has the responsibility of setting up the 'attributes'
@@ -65,13 +64,25 @@ class SurfaceTerrain: ISurface{
         // 'rows' across first.
         PPM heights;
         ubyte[] height_values = heights.LoadPPMImage(heightmap_file);
+
         DTMC!(GLfloat, 4, 256, 256) mc = new DTMC!(GLfloat, 4, 256, 256)([
                 [0.1, 0.3, 0.5, 0.1],
                 [0.4, 0.3, 0.2, 0.1],
                 [0.2, 0.3, 0.1, 0.4],
                 [0.1, 0.2, 0.3, 0.4]
         ]);
-        // MC!(GLfloat, 4, 256, 256) mc = new MC!(GLfloat, 4, 256, 256)();
+
+        // DTMC!(GLfloat, 4, 256, 256) mc = new DTMC!(GLfloat, 4, 256, 256)();
+
+        // CTMC!(GLfloat, 4, 256, 256) mc = new CTMC!(GLfloat, 4, 256, 256)([
+        //         [-3, 1, 1, 1],
+        //         [1, -3, 1, 1],
+        //         [1, 1, -3, 1],
+        //         [1, 1, 1, -3]
+        // ]);
+
+        //CTMC!(GLfloat, 4, 256, 256) mc = new CTMC!(GLfloat, 4, 256, 256)();
+
         // I got this code from the following video: https://www.youtube.com/watch?v=jAgy8rcZyZU on Terrain Rendering from OGLDEV.
         for(uint z = 0; z < zDim; z++){
             for(uint x = 0; x < xDim; x++){
